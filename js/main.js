@@ -47,8 +47,47 @@
       b.style.setProperty('--r', (on ? (i % 2 ? -7 : 7) : 0) + 'deg');
     });
   }
+  /* Drag / swipe to spin (touch and pen). Horizontal swipes spin the stack;
+     vertical swipes still scroll the page (touch-action: pan-y in the CSS).
+     A short tap calls onTap. Mouse keeps the hover tilt on the hero. */
+  function spinnable(area, el, baseRx, baseRy, onTap) {
+    var ry = baseRy, startX = 0, startY = 0, startRy = 0, lastX = 0, lastT = 0, vel = 0;
+    var down = false, moved = false, spinRaf = null;
+    function apply() { el.style.setProperty('--ry', ry.toFixed(1) + 'deg'); el.style.setProperty('--rx', baseRx + 'deg'); }
+    function stopSpin() { if (spinRaf) { cancelAnimationFrame(spinRaf); spinRaf = null; } }
+    area.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && area === stage) return;   // hero: mouse uses hover tilt
+      stopSpin(); down = true; moved = false;
+      startX = lastX = e.clientX; startY = e.clientY; startRy = ry; lastT = e.timeStamp; vel = 0;
+      el.classList.add('dragging');
+    });
+    area.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - startX, dy = e.clientY - startY;
+      if (!moved && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) { moved = true; try { area.setPointerCapture(e.pointerId); } catch (x) {} }
+      if (!moved) return;
+      ry = startRy + dx * 0.6;
+      var dt = Math.max(1, e.timeStamp - lastT); vel = (e.clientX - lastX) * 0.6 / dt; lastX = e.clientX; lastT = e.timeStamp;
+      apply();
+    });
+    function end(e) {
+      if (!down) return; down = false; el.classList.remove('dragging');
+      if (!moved) { if (e.type === 'pointerup' && onTap) onTap(); return; }
+      if (reduceMotion) return;
+      var last = performance.now();
+      (function coast(now) {
+        var dt = Math.min(32, now - last); last = now;
+        ry += vel * dt; vel *= Math.pow(0.94, dt / 16);
+        apply();
+        if (Math.abs(vel) > 0.005) spinRaf = requestAnimationFrame(coast); else spinRaf = null;
+      })(last);
+    }
+    area.addEventListener('pointerup', end);
+    area.addEventListener('pointercancel', end);
+  }
+
   if (stage) {
-    var raf = null;
+    var raf = null, lifted = false;
     stage.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return;
       var r = stage.getBoundingClientRect();
@@ -60,12 +99,15 @@
       });
     });
     stage.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') lift(true); });
-    stage.addEventListener('pointerleave', function () {
+    stage.addEventListener('pointerleave', function (e) {
+      if (e.pointerType !== 'mouse') return;
       tilt.style.removeProperty('--rx'); tilt.style.removeProperty('--ry'); lift(false);
     });
-    var lifted = false;
-    stage.addEventListener('click', function () { lifted = !lifted; lift(lifted); });
+    stage.addEventListener('click', function (e) { if (e.pointerType === 'mouse' || e.detail && !('ontouchstart' in window)) { lifted = !lifted; lift(lifted); } });
+    spinnable(stage, tilt, -22, -34, function () { lifted = !lifted; lift(lifted); });
   }
+  var pVisual = $('.product-visual'), pTilt = $('.p-tilt');
+  if (pVisual && pTilt) spinnable(pVisual, pTilt, -28, -36, null);
 
   /* ---------- product variants ---------- */
   var variants = [

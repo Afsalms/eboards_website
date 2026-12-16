@@ -49,7 +49,9 @@ The current eboardsply.com runs on WordPress. Back it up first. Then either uplo
 ## 3. After launch
 - **Google Search Console:** add eboardsply.com, submit `https://eboardsply.com/sitemap.xml` and request indexing for the home page. Do the same in Bing Webmaster Tools.
 - **Google Business Profile:** for National Plywood Industries / e-boards, use the same name, address and phone as the website.
-- **Link previews:** test with the Facebook Sharing Debugger. WhatsApp caches previews, so add `?v=2` to the link when you test it.
+- **Link previews:** the share image is `img/og-image.jpg` (1200×630, 100 KB). After launch, paste https://eboardsply.com into the Facebook Sharing Debugger (developers.facebook.com/tools/debug) and click **Scrape Again**, and into the LinkedIn Post Inspector (linkedin.com/post-inspector). WhatsApp and Facebook remember old previews, so add `?v=2` to the link when you re-test.
+- **Search data check:** run https://eboardsply.com through Google's Rich Results Test and the Schema Markup Validator (validator.schema.org). The page describes the website, the company (founder, founding year, contact), the factory's address and the FAQ.
+- **The film:** once the client confirms the YouTube upload date, a VideoObject entry can be added so the film can appear in Google video results. It was left out because Google requires the real date.
 - **Optional analytics:** add a Google Tag Manager or GA4 snippet in `<head>`. The form already pushes an `enquiry_submit` event to `dataLayer` when one exists.
 
 ## Check with the client
