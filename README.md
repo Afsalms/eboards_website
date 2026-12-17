@@ -5,7 +5,8 @@ A static website: plain HTML, CSS and JavaScript with no build step. It works on
 ```
 index.html          the whole site (all text is in the HTML, so search engines can read it)
 css/style.css       styles, written for phones first, with tablet and desktop sizes added
-js/main.js          menu, 3D boards, product picker, calculator, timeline, video, enquiry form
+js/main.js          menu, 3D boards, product picker, timeline, video, enquiry form
+js/config.js        settings: the Google Sheets form link (site updates never replace this file)
 img/                logo, photos, company profile, share image (og-image.jpg)
 apps-script/Code.gs Google Sheets backend for the enquiry form
 favicon-32.png, apple-touch-icon.png, icon-192.png, icon-512.png, site.webmanifest
@@ -23,15 +24,18 @@ robots.txt, sitemap.xml, CNAME (for GitHub Pages only)
    - Execute as: **Me**
    - Who has access: **Anyone**
    Click **Deploy** and copy the **Web app URL** (it ends in `/exec`).
-7. Open `js/main.js` and paste the URL on this line near the top:
+7. Open `js/config.js` and paste the URL between the quotes:
    ```js
-   var FORM_ENDPOINT = 'https://script.google.com/macros/s/XXXX/exec';
+   window.EBOARDS_CONFIG = {
+     formEndpoint: 'https://script.google.com/macros/s/XXXX/exec'
+   };
    ```
+   When you upload a later version of the site, keep your own `js/config.js`; don't overwrite it.
 8. Upload the site (section 2), send one test enquiry, and check that a row appears and the email arrives.
 
 **If you change Code.gs later:** use **Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy**. The URL stays the same. A *New deployment* creates a new URL, which you would then have to paste into main.js again.
 
-**How it works:** the form sends the enquiry with `fetch(..., {mode: 'no-cors'})`. Apps Script does not send the headers a browser needs to read its reply, so the page shows "Enquiry received" once the request has been delivered. The script still rejects entries without a name or phone. A hidden "website" field catches simple spam bots, and text starting with `=`, `+`, `-` or `@` is stored as plain text, never as a formula. Until `FORM_ENDPOINT` is set, the form shows the phone number and a WhatsApp link instead of sending.
+**How it works:** the form sends the enquiry with `fetch(..., {mode: 'no-cors'})`. Apps Script does not send the headers a browser needs to read its reply, so the page shows "Enquiry received" once the request has been delivered. The script still rejects entries without a name or phone. A hidden "website" field catches simple spam bots, and text starting with `=`, `+`, `-` or `@` is stored as plain text, never as a formula. Until the link is set in `js/config.js`, the form shows the phone number and a WhatsApp link instead of sending.
 
 ## 2. Put the site online
 
@@ -55,8 +59,8 @@ The current eboardsply.com runs on WordPress. Back it up first. Then either uplo
 - **Optional analytics:** add a Google Tag Manager or GA4 snippet in `<head>`. The form already pushes an `enquiry_submit` event to `dataLayer` when one exists.
 
 ## Check with the client
-- Contact details differ between their files. The site uses the letterhead's: +91 80860 00307 and eboardsply@gmail.com. Their old draft had +91 94960 13982 and nationalply788@gmail.com; the company profile has info@eboards.in. Change them in `index.html` (search for `8086000307` and `eboardsply@gmail.com`), `js/main.js` (WHATSAPP, PHONE) and `apps-script/Code.gs` (NOTIFY_EMAIL).
-- The cost calculator uses example prices (₹1,500 × 5 uses against ₹2,000 × 15 uses). Replace them with real ones, or keep the "Example prices" note.
+- Product list (17 Dec): 12 mm at 25, 30 and 34 kg; 18 mm at 45 and 50 kg. The old grade names (Standard / Popular / Heavy / Premium) and the "Best seller" badge were removed because they no longer match. Tell us if any variant should have a name or badge.
+- Contact details differ between their files. The site uses the letterhead's: +91 80860 00307 and eboardsply@gmail.com. Their old draft had +91 94960 13982 and nationalply788@gmail.com; the company profile has info@eboards.in. Change them in `index.html` (search for `8086000307` and `eboardsply@gmail.com`), `js/main.js` (WHATSAPP, PHONE near the top) and `apps-script/Code.gs` (NOTIFY_EMAIL).
 - The company profile download is an image. A PDF version would be better.
 - Sharper founder and factory photos would improve the page. Current photos come from the banner and are low resolution.
 - The sheet size (for example 8 × 4 ft) is not in any of their files, so the site doesn't state it.

@@ -2,12 +2,9 @@
 (function () {
   'use strict';
 
-  /* =========================================================
-     1. CONTACT FORM ENDPOINT
-     Paste the Google Apps Script "Web app" URL here after you
-     deploy apps-script/Code.gs (see README.md, step 3).
-     ========================================================= */
-  var FORM_ENDPOINT = '';
+  /* Contact form endpoint: set it in js/config.js (that file is never
+     replaced by site updates). See README.md, section 1. */
+  var FORM_ENDPOINT = (window.EBOARDS_CONFIG && window.EBOARDS_CONFIG.formEndpoint) || '';
 
   var WHATSAPP = 'https://wa.me/918086000307';
   var PHONE = '+91 80860 00307';
@@ -110,11 +107,13 @@
   if (pVisual && pTilt) spinnable(pVisual, pTilt, -28, -36, null);
 
   /* ---------- product variants ---------- */
+  var FEATS = ["ISI 4990 BWP grade", "15+ repetitions", "High load bearing", "Water and termite resistant"];
   var variants = [
-    { mm: '12 mm', kg: '25 kg', tag: 'Standard', t: 12, w: 25, feats: ['ISI 4990 BWP grade', '15+ repetitions', 'High load bearing', 'Termite resistant'] },
-    { mm: '18 mm', kg: '30 kg', tag: 'Popular', t: 18, w: 30, feats: ['ISI 4990 BWP grade', '15+ repetitions', 'High load bearing', 'Termite resistant'] },
-    { mm: '18 mm', kg: '34 kg', tag: 'Heavy', t: 18, w: 34, feats: ['ISI 4990 BWP grade', '15+ repetitions', 'Water resistant', 'Termite resistant'] },
-    { mm: '18 mm', kg: '45 kg', tag: 'Premium', t: 18, w: 45, feats: ['ISI 4990 BWP grade', '15+ repetitions', 'Water resistant', 'Termite resistant'] }
+    { mm: '12 mm', kg: '25 kg', t: 12, w: 25 },
+    { mm: '12 mm', kg: '30 kg', t: 12, w: 30 },
+    { mm: '12 mm', kg: '34 kg', t: 12, w: 34 },
+    { mm: '18 mm', kg: '45 kg', t: 18, w: 45 },
+    { mm: '18 mm', kg: '50 kg', t: 18, w: 50 }
   ];
   var variantSelect = $('#f-variant');
   function pickVariant(i) {
@@ -122,35 +121,18 @@
     $$('.variant').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.i === i)); });
     $('#pGhost').textContent = v.mm;
     $('#pMm').textContent = v.mm;
-    $('#pTag').textContent = v.tag + ' grade';
+    $('#pTag').textContent = v.kg + ' per sheet';
     $('#pKg').textContent = v.kg;
-    $('#pBar').style.width = Math.round(v.w / 45 * 100) + '%';
+    $('#pBar').style.width = Math.round(v.w / 50 * 100) + '%';
     $('#pScale').textContent = 'Shown to scale: ' + v.mm;
     $('#pCta').textContent = 'Get price for ' + v.mm + ' ' + v.kg;
-    $('#pFeats').innerHTML = v.feats.map(function (f) { return '<li>' + f + '</li>'; }).join('');
+    $('#pFeats').innerHTML = FEATS.map(function (f) { return '<li>' + f + '</li>'; }).join('');
     $('#pBoard').style.setProperty('--t', Math.round(v.t * 2 + (v.w - 25) * 0.6) + 'px');
     if (variantSelect) variantSelect.selectedIndex = i + 1;
   }
   $$('.variant').forEach(function (b) { b.addEventListener('click', function () { pickVariant(+b.dataset.i); }); });
   $$('[data-v]').forEach(function (a) { a.addEventListener('click', function () { pickVariant(+a.dataset.v); }); });
   $('#pCta').addEventListener('click', function () { setTopic('Bulk order'); });
-
-  /* ---------- cost per pour calculator ---------- */
-  var op = $('#op'), ou = $('#ou'), ep = $('#ep'), eu = $('#eu');
-  function calc() {
-    var o = +op.value / Math.max(1, +ou.value), e = +ep.value / Math.max(1, +eu.value), mx = Math.max(o, e);
-    $('#opOut').textContent = rupees(+op.value); $('#ouOut').textContent = ou.value;
-    $('#epOut').textContent = rupees(+ep.value); $('#euOut').textContent = eu.value;
-    $('#oCpp').textContent = rupees(o); $('#eCpp').textContent = rupees(e);
-    $('#oBar').style.width = Math.round(o / mx * 100) + '%';
-    $('#eBar').style.width = Math.round(e / mx * 100) + '%';
-    var save = Math.round((1 - e / o) * 100);
-    $('#vPct').textContent = Math.abs(save) + '%';
-    $('#vLabel').textContent = save >= 0 ? 'You save per pour' : 'Costs more per pour';
-    $('#vLine').textContent = save >= 0 ? 'Over 100 pours, that is ' + rupees((o - e) * 100) + ' back in your pocket.' : 'Try the reuse count you actually get on site.';
-  }
-  [op, ou, ep, eu].forEach(function (el) { el.addEventListener('input', calc); });
-  calc();
 
   /* ---------- journey timeline ---------- */
   var journey = [

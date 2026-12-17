@@ -32,7 +32,7 @@
 <link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/logo-word.webp" type="image/webp">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=5">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -163,7 +163,7 @@
      "name": "Which thicknesses and weights do you make?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "12 mm at 25 kg (Standard), and 18 mm at 30 kg (Popular), 34 kg (Heavy) and 45 kg (Premium)."
+      "text": "12 mm sheets at 25 kg, 30 kg and 34 kg, and 18 mm sheets at 45 kg and 50 kg."
      }
     },
     {
@@ -268,31 +268,32 @@
     </div>
 
     <div class="variants" role="group" aria-label="Plywood variants">
-      <button type="button" class="variant" data-i="0" aria-pressed="false"><b>12 mm</b><span>25 kg · Standard</span></button>
-      <button type="button" class="variant" data-i="1" aria-pressed="true"><b>18 mm</b><span>30 kg · Popular</span><em>Best seller</em></button>
-      <button type="button" class="variant" data-i="2" aria-pressed="false"><b>18 mm</b><span>34 kg · Heavy</span></button>
-      <button type="button" class="variant" data-i="3" aria-pressed="false"><b>18 mm</b><span>45 kg · Premium</span></button>
+      <button type="button" class="variant" data-i="0" aria-pressed="true"><b>12 mm</b><span>25 kg</span></button>
+      <button type="button" class="variant" data-i="1" aria-pressed="false"><b>12 mm</b><span>30 kg</span></button>
+      <button type="button" class="variant" data-i="2" aria-pressed="false"><b>12 mm</b><span>34 kg</span></button>
+      <button type="button" class="variant" data-i="3" aria-pressed="false"><b>18 mm</b><span>45 kg</span></button>
+      <button type="button" class="variant" data-i="4" aria-pressed="false"><b>18 mm</b><span>50 kg</span></button>
     </div>
 
     <div class="product">
       <div class="product-visual" aria-hidden="true">
-        <div class="ghost" id="pGhost">18 mm</div>
+        <div class="ghost" id="pGhost">12 mm</div>
         <div class="p-stage">
-          <div class="p-tilt"><div class="sway"><div class="board board-lg" id="pBoard" style="--t:36px"></div></div></div>
+          <div class="p-tilt"><div class="sway"><div class="board board-lg" id="pBoard" style="--t:24px"></div></div></div>
         </div>
-        <div class="p-caption"><span>Film-faced · BWP bonded · swipe to spin</span><span id="pScale">Shown to scale: 18 mm</span></div>
+        <div class="p-caption"><span>Film-faced · BWP bonded · swipe to spin</span><span id="pScale">Shown to scale: 12 mm</span></div>
       </div>
       <div class="product-info" aria-live="polite">
-        <div class="p-title"><span id="pMm">18 mm</span><em id="pTag">Popular grade</em></div>
+        <div class="p-title"><span id="pMm">12 mm</span><em id="pTag">25 kg per sheet</em></div>
         <div class="meter">
-          <div class="meter-label"><span>Sheet weight</span><span id="pKg">30 kg</span></div>
-          <div class="meter-bar"><i id="pBar" style="width:67%"></i></div>
+          <div class="meter-label"><span>Sheet weight</span><span id="pKg">25 kg</span></div>
+          <div class="meter-bar"><i id="pBar" style="width:50%"></i></div>
         </div>
         <ul class="checks" id="pFeats">
-          <li>ISI 4990 BWP grade</li><li>15+ repetitions</li><li>High load bearing</li><li>Termite resistant</li>
+          <li>ISI 4990 BWP grade</li><li>15+ repetitions</li><li>High load bearing</li><li>Water and termite resistant</li>
         </ul>
         <div class="btn-row">
-          <a class="btn btn-dark" href="#contact" id="pCta">Get price for 18 mm 30 kg</a>
+          <a class="btn btn-dark" href="#contact" id="pCta">Get price for 12 mm 25 kg</a>
           <a class="btn btn-outline-dark" href="#contact" data-topic="Sample kit">Sample kit</a>
         </div>
       </div>
@@ -321,49 +322,6 @@
       </button>
     </div>
     <p class="video-alt">Prefer YouTube? <a href="https://www.youtube.com/watch?v=8tzL8Pn9sHM" target="_blank" rel="noopener">Watch the film on YouTube</a></p>
-  </div>
-</section>
-
-<!-- SAVINGS -->
-<section class="sec darker" id="savings">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <p class="kicker gold">Cost per pour</p>
-        <h2>The cheapest sheet is not the cheapest pour.</h2>
-      </div>
-      <p class="sec-note muted">Example prices shown. Slide in your own quotes to see what each sheet costs every time concrete goes in.</p>
-    </div>
-    <div class="calc">
-      <div class="calc-card">
-        <h3>Ordinary shuttering ply</h3>
-        <label for="op"><span>Price per sheet</span><output id="opOut">₹1,500</output></label>
-        <input id="op" type="range" min="500" max="5000" step="50" value="1500">
-        <label for="ou"><span>Uses per sheet</span><output id="ouOut">5</output></label>
-        <input id="ou" type="range" min="1" max="40" step="1" value="5">
-        <p class="cpp-l">Cost per pour</p>
-        <p class="cpp" id="oCpp">₹300</p>
-        <div class="bar"><i id="oBar" style="width:100%"></i></div>
-      </div>
-      <div class="calc-card hl">
-        <h3>e-boards shuttering ply</h3>
-        <label for="ep"><span>Price per sheet</span><output id="epOut">₹2,000</output></label>
-        <input id="ep" type="range" min="500" max="5000" step="50" value="2000">
-        <label for="eu"><span>Uses per sheet</span><output id="euOut">15</output></label>
-        <input id="eu" type="range" min="1" max="40" step="1" value="15">
-        <p class="cpp-l">Cost per pour</p>
-        <p class="cpp gold" id="eCpp">₹133</p>
-        <div class="bar"><i id="eBar" class="g" style="width:44%"></i></div>
-      </div>
-      <div class="calc-result" aria-live="polite">
-        <div>
-          <p class="cr-l" id="vLabel">You save per pour</p>
-          <p class="cr-n" id="vPct">56%</p>
-          <p class="cr-t" id="vLine">Over 100 pours, that is ₹16,667 back in your pocket.</p>
-        </div>
-        <a class="btn btn-dark" href="#contact">Get my real price</a>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -472,7 +430,7 @@
       <details open><summary>What is e-boards?</summary><p>e-boards is the engineered wood plate brand of National Plywood Industries, part of Usmaniya Group. The group has manufactured plywood in Kerala since 2009; e-boards launched in 2022 and is a registered trademark.</p></details>
       <details><summary>Is e-boards plywood certified?</summary><p>Yes. Every e-boards variant is ISI 4990 BWP grade, the Indian standard for plywood used in concrete shuttering work.</p></details>
       <details><summary>How many times can a sheet be reused?</summary><p>e-boards sheets are built for 15+ repetitions with proper care: clean the face after each pour, apply release oil and store sheets flat and dry.</p></details>
-      <details><summary>Which thicknesses and weights do you make?</summary><p>12 mm at 25 kg (Standard), and 18 mm at 30 kg (Popular), 34 kg (Heavy) and 45 kg (Premium).</p></details>
+      <details><summary>Which thicknesses and weights do you make?</summary><p>12 mm sheets at 25 kg, 30 kg and 34 kg, and 18 mm sheets at 45 kg and 50 kg.</p></details>
       <details><summary>Can I get a sample before ordering in bulk?</summary><p>Yes. Request a sample collection kit through the enquiry form or on WhatsApp and our team will arrange it.</p></details>
       <details><summary>Do you appoint dealers?</summary><p>Yes. Dealer enquiries are welcome across India. Choose Dealership in the enquiry form and we will get back to you within 24 hours.</p></details>
     </div>
@@ -513,10 +471,11 @@
         <div class="field"><label for="f-variant">Variant</label>
           <select id="f-variant" name="variant">
             <option value="">Not sure yet</option>
-            <option>12 mm – 25 kg (Standard)</option>
-            <option>18 mm – 30 kg (Popular)</option>
-            <option>18 mm – 34 kg (Heavy)</option>
-            <option>18 mm – 45 kg (Premium)</option>
+            <option>12 mm – 25 kg</option>
+            <option>12 mm – 30 kg</option>
+            <option>12 mm – 34 kg</option>
+            <option>18 mm – 45 kg</option>
+            <option>18 mm – 50 kg</option>
           </select>
         </div>
         <div class="field"><label for="f-msg">Project requirements</label><textarea id="f-msg" name="message" rows="4" maxlength="2000"></textarea></div>
@@ -542,7 +501,7 @@
       <picture><source srcset="img/logo-full.webp" type="image/webp"><img src="img/logo-full.png" alt="e-boards engineered wood plate" loading="lazy" width="200" height="120"></picture>
       <p>High-performance shuttering plywood by National Plywood Industries, a Usmaniya Group company. Kerala, India.</p>
     </div>
-    <div><h3>Products</h3><a href="#products" data-v="0">12 mm – 25 kg</a><a href="#products" data-v="1">18 mm – 30 kg</a><a href="#products" data-v="2">18 mm – 34 kg</a><a href="#products" data-v="3">18 mm – 45 kg</a></div>
+    <div><h3>Products</h3><a href="#products" data-v="0">12 mm – 25 kg</a><a href="#products" data-v="1">12 mm – 30 kg</a><a href="#products" data-v="2">12 mm – 34 kg</a><a href="#products" data-v="3">18 mm – 45 kg</a><a href="#products" data-v="4">18 mm – 50 kg</a></div>
     <div><h3>Company</h3><a href="#journey">Our journey</a><a href="#founder">Founder</a><a href="#group">Usmaniya Group</a><a href="#contact" data-topic="Dealership">Dealer program</a></div>
     <div><h3>Contact</h3><a href="tel:+918086000307">+91 80860 00307</a><a href="mailto:eboardsply@gmail.com">eboardsply@gmail.com</a><a href="https://www.youtube.com/watch?v=8tzL8Pn9sHM" target="_blank" rel="noopener">YouTube</a></div>
   </div>
@@ -553,6 +512,7 @@
   <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.5A9 9 0 1 1 21 12z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg>
 </a>
 
-<script src="js/main.js?v=4" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/main.js?v=5" defer></script>
 </body>
 </html>
