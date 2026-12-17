@@ -1,5 +1,5 @@
 /* e-boards site settings. Site updates never replace this file.
-   Paste the Google Apps Script "Web app" URL (ends in /exec) between the quotes. */
+   Google Apps Script "Web app" URL for the enquiry form (ends in /exec). */
 window.EBOARDS_CONFIG = {
-  formEndpoint: ''
+  formEndpoint: 'https://script.google.com/macros/s/AKfycbx0EIrEvVL-Pn5_hH8JeYFPD8yvW_msAvRXSYB7Lm3zhoUTurcYMv43S_VCF4ClH4aS/exec'
 };
