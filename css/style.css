@@ -303,6 +303,7 @@ address{font-style:normal;color:var(--text-soft)}
 .foot a:hover{color:var(--cream)}
 .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:18px;padding-bottom:90px;border-top:1px solid #1C1915;font-size:13px}
 .foot-bottom .gold{letter-spacing:.18em}
+.credit a{color:var(--cream);text-decoration:none;font-weight:600}.credit a:hover{color:var(--gold)}
 
 /* ---------- WhatsApp ---------- */
 .wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .2s}
